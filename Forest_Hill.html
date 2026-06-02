@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forest Hill — Heal. Restore. Thrive.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sage: #4a7c59;
+    --sage-light: #d4e6d9;
+    --sage-pale: #f0f7f2;
+    --gold: #c4a265;
+    --gold-light: #f5ead8;
+    --charcoal: #2b4130;
+    --warm-white: #faf8f5;
+    --muted: #6b7a6f;
+    --cream: #f7f3ec;
+    --border: rgba(74,124,89,0.15);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--charcoal); text-decoration: none;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--sage);
+    border-radius: 50% 50% 50% 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark svg { width: 20px; height: 20px; }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+  .nav-cta {
+    background: var(--sage); color: #fff;
+    border: none; padding: 0.6rem 1.4rem;
+    border-radius: 2rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--charcoal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--sage-pale) 0%, var(--cream) 60%, var(--gold-light) 100%);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 8rem 3rem 4rem;
+    gap: 4rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; right: -5%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(74,124,89,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: white; border: 1px solid var(--border);
+    border-radius: 2rem; padding: 0.35rem 1rem;
+    font-size: 0.78rem; font-weight: 500; color: var(--sage);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag span { width: 6px; height: 6px; background: var(--sage); border-radius: 50%; display: inline-block; }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300; line-height: 1.15;
+    color: var(--charcoal); margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--sage); }
+  .hero p {
+    font-size: 1rem; line-height: 1.75; color: var(--muted);
+    max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sage); color: white;
+    border: none; padding: 0.85rem 2rem;
+    border-radius: 2rem; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: all 0.25s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--charcoal); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--sage);
+    border: 1.5px solid var(--sage); padding: 0.85rem 2rem;
+    border-radius: 2rem; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: all 0.25s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--sage); color: white; }
+
+  /* Hero visual panel */
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    position: relative;
+  }
+  .hero-card-tall {
+    grid-row: span 2;
+    background: var(--sage);
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 1.5rem;
+    min-height: 300px; border-radius: 20px;
+    position: relative;
+  }
+  .hero-card-tall .badge-tag {
+    position: absolute; top: 1rem; left: 1rem;
+    background: rgba(255,255,255,0.2); color: white;
+    padding: 0.3rem 0.8rem; border-radius: 1rem;
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .hero-card-tall h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: white; font-size: 1.5rem; font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  .hero-card-tall p { color: rgba(255,255,255,0.75); font-size: 0.82rem; line-height: 1.6; }
+  .hero-stat-card {
+    background: white; border-radius: 16px; padding: 1.25rem;
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .hero-stat-card .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 600; color: var(--charcoal);
+    line-height: 1;
+  }
+  .hero-stat-card .stat-label { font-size: 0.78rem; color: var(--muted); }
+  .wellness-icons {
+    background: var(--gold-light); border-radius: 16px; padding: 1.25rem;
+    border: 1px solid rgba(196,162,101,0.2);
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .wellness-icons .wi-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .wellness-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+  .wellness-tags span {
+    background: white; border: 1px solid rgba(196,162,101,0.3);
+    border-radius: 1rem; padding: 0.2rem 0.6rem;
+    font-size: 0.72rem; color: var(--charcoal);
+  }
+
+  /* ── BRAND STORY ── */
+  .brand-section { padding: 6rem 3rem; background: white; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; font-weight: 500; color: var(--sage);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1.5px; background: var(--sage); }
+  .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .brand-grid h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; line-height: 1.25;
+    color: var(--charcoal); margin-bottom: 1.5rem;
+  }
+  .brand-grid h2 em { font-style: italic; color: var(--sage); }
+  .brand-grid p { font-size: 0.95rem; line-height: 1.85; color: var(--muted); margin-bottom: 1rem; }
+  .logo-showcase {
+    background: var(--sage-pale); border-radius: 24px; padding: 3rem;
+    display: flex; flex-direction: column; align-items: center; gap: 2rem;
+  }
+  .big-logo-mark {
+    width: 90px; height: 90px;
+    background: var(--sage); border-radius: 50% 50% 50% 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .big-logo-mark svg { width: 50px; height: 50px; }
+  .big-logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.3rem; font-weight: 600; color: var(--charcoal);
+    letter-spacing: 0.06em;
+  }
+  .big-logo-tagline {
+    font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+  }
+  .logo-concept {
+    background: white; border-radius: 12px; padding: 1rem 1.5rem;
+    border: 1px solid var(--border); font-size: 0.82rem;
+    color: var(--muted); line-height: 1.6; text-align: center;
+  }
+
+  /* ── TARGET AUDIENCE ── */
+  .audience-section { padding: 6rem 3rem; background: var(--cream); }
+  .audience-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+  .audience-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300;
+    color: var(--charcoal); margin-bottom: 0.75rem;
+  }
+  .audience-header p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+  .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .audience-card {
+    background: white; border-radius: 20px; padding: 2rem;
+    border: 1px solid var(--border); transition: all 0.25s;
+  }
+  .audience-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(74,124,89,0.1); }
+  .audience-card .a-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--sage-pale); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem; font-size: 22px;
+  }
+  .audience-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--charcoal); }
+  .audience-card p { font-size: 0.85rem; line-height: 1.7; color: var(--muted); }
+  .audience-card .a-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .audience-card .a-tags span {
+    background: var(--sage-pale); color: var(--sage);
+    padding: 0.2rem 0.65rem; border-radius: 1rem; font-size: 0.72rem;
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain-section { padding: 6rem 3rem; background: white; }
+  .pain-inner { max-width: 960px; margin: 0 auto; }
+  .pain-header { text-align: center; margin-bottom: 3.5rem; }
+  .pain-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300;
+    color: var(--charcoal); margin-bottom: 0.75rem;
+  }
+  .pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .pain-card {
+    display: flex; gap: 1rem; padding: 1.5rem;
+    background: var(--sage-pale); border-radius: 16px; border: 1px solid var(--border);
+  }
+  .pain-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+    font-weight: 600; color: var(--sage); opacity: 0.4; line-height: 1; min-width: 28px;
+  }
+  .pain-card h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.35rem; color: var(--charcoal); }
+  .pain-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── JOURNEY ── */
+  .journey-section { padding: 6rem 3rem; background: var(--charcoal); }
+  .journey-header { text-align: center; margin-bottom: 4rem; }
+  .journey-header .section-label { color: var(--gold); }
+  .journey-header .section-label::before { background: var(--gold); }
+  .journey-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300; color: white; margin-bottom: 0.75rem;
+  }
+  .journey-header h2 em { color: var(--gold); font-style: italic; }
+  .journey-header p { font-size: 0.95rem; color: rgba(255,255,255,0.5); }
+  .journey-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .step-card { padding: 2rem 1.5rem; text-align: center; position: relative; }
+  .step-card::after {
+    content: '→'; position: absolute; top: 2.2rem; right: -0.5rem;
+    color: var(--gold); font-size: 1.2rem; opacity: 0.5;
+  }
+  .step-card:last-child::after { display: none; }
+  .step-num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(196,162,101,0.15); border: 1.5px solid rgba(196,162,101,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600; color: var(--gold);
+  }
+  .step-card h4 { font-size: 0.88rem; font-weight: 500; color: white; margin-bottom: 0.4rem; }
+  .step-card p { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+  .journey-steps-2 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    max-width: 825px; margin: 0 auto;
+  }
+  .step-card-2 { padding: 2rem 1.5rem; text-align: center; position: relative; }
+  .step-card-2::after {
+    content: '→'; position: absolute; top: 2.2rem; right: -0.5rem;
+    color: var(--gold); font-size: 1.2rem; opacity: 0.5;
+  }
+  .step-card-2:last-child::after { display: none; }
+
+  /* ── RESORT ── */
+  .resort-section { padding: 6rem 3rem; background: var(--warm-white); }
+  .resort-header { max-width: 600px; margin: 0 0 3.5rem; }
+  .resort-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300;
+    color: var(--charcoal); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .resort-header h2 em { font-style: italic; color: var(--sage); }
+  .resort-header p { font-size: 0.95rem; color: var(--muted); line-height: 1.75; }
+  .resort-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 1.25rem; }
+  .facility-card {
+    background: white; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); transition: all 0.25s;
+  }
+  .facility-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(74,124,89,0.1); }
+  .facility-card.featured {
+    grid-column: span 2; background: var(--sage);
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .facility-img {
+    height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+  }
+  .facility-img.spa { background: linear-gradient(135deg, #e8f4f0 0%, #d4e6d9 100%); }
+  .facility-img.sauna { background: linear-gradient(135deg, #fde8d4 0%, #f5d4b0 100%); }
+  .facility-img.jacuzzi { background: linear-gradient(135deg, #ddeeff 0%, #c5dff7 100%); }
+  .facility-img.medical { background: linear-gradient(135deg, #eef2ff 0%, #dde5fc 100%); }
+  .facility-body { padding: 1.5rem; }
+  .facility-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.5rem; }
+  .facility-body p { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
+  .featured .facility-body h3 { color: white; }
+  .featured .facility-body p { color: rgba(255,255,255,0.7); }
+  .featured .facility-body .feat-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .featured .facility-body .feat-tags span {
+    background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9);
+    padding: 0.25rem 0.7rem; border-radius: 1rem; font-size: 0.72rem;
+  }
+  .featured-visual {
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center; font-size: 5rem;
+  }
+
+  /* ── PACKAGES ── */
+  .packages-section { padding: 6rem 3rem; background: var(--cream); }
+  .packages-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+  .packages-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300; color: var(--charcoal); margin-bottom: 0.75rem;
+  }
+  .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .package-card {
+    background: white; border-radius: 24px; padding: 2.5rem 2rem;
+    border: 1px solid var(--border); position: relative; transition: all 0.25s;
+  }
+  .package-card:hover { transform: translateY(-4px); }
+  .package-card.popular { background: var(--sage); border-color: var(--sage); }
+  .popular-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: white;
+    padding: 0.25rem 1rem; border-radius: 1rem;
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+  }
+  .package-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; margin-bottom: 0.25rem;
+  }
+  .package-card.popular h3 { color: white; }
+  .package-card .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 600; color: var(--sage); line-height: 1; margin: 1rem 0 0.25rem;
+  }
+  .package-card.popular .price { color: var(--gold); }
+  .package-card .price-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .package-card.popular .price-sub { color: rgba(255,255,255,0.6); }
+  .package-features { list-style: none; margin-bottom: 2rem; }
+  .package-features li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.85rem; padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border); color: var(--muted);
+  }
+  .package-card.popular .package-features li { color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.15); }
+  .package-features li::before {
+    content: '✓'; font-size: 0.7rem; color: var(--sage);
+    width: 16px; height: 16px; background: var(--sage-pale);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-weight: 700;
+  }
+  .package-card.popular .package-features li::before { background: rgba(255,255,255,0.2); color: white; }
+  .btn-pkg {
+    width: 100%; padding: 0.85rem;
+    border-radius: 2rem; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; border: 1.5px solid var(--sage);
+    background: transparent; color: var(--sage);
+  }
+  .btn-pkg:hover { background: var(--sage); color: white; }
+  .btn-pkg.white { background: white; color: var(--sage); border-color: white; }
+  .btn-pkg.white:hover { background: var(--gold); border-color: var(--gold); color: white; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonial-section { padding: 6rem 3rem; background: var(--sage-pale); }
+  .testimonial-header { text-align: center; margin-bottom: 3rem; }
+  .testimonial-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300; color: var(--charcoal);
+  }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testimonial-card { background: white; border-radius: 20px; padding: 2rem; border: 1px solid var(--border); }
+  .t-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; }
+  .t-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic; line-height: 1.65;
+    color: var(--charcoal); margin-bottom: 1.5rem;
+  }
+  .t-author { display: flex; align-items: center; gap: 0.75rem; }
+  .t-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; background: var(--sage-pale);
+  }
+  .t-name { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); }
+  .t-origin { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--charcoal); padding: 4rem 3rem 2rem; color: rgba(255,255,255,0.6); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.75; margin-top: 1rem; max-width: 260px; }
+  footer h4 { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: white; margin-bottom: 1rem; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 0.6rem; }
+  footer ul li a { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  footer ul li a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.78rem; }
+  .footer-bottom .legal { display: flex; gap: 1.5rem; }
+  .footer-bottom .legal a { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-bottom .legal a:hover { color: var(--gold); }
+
+  /* ── PAYMENT SECTION ── */
+  .payment-section {
+    padding: 6rem 3rem; background: white;
+  }
+  .payment-inner { max-width: 1000px; margin: 0 auto; }
+  .payment-header { text-align: center; margin-bottom: 3.5rem; }
+  .payment-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 300;
+    color: var(--charcoal); margin-bottom: 0.75rem;
+  }
+  .payment-header p { font-size: 0.95rem; color: var(--muted); }
+
+  /* Payment method selector */
+  .payment-methods-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .pay-method-btn {
+    background: var(--warm-white); border: 2px solid var(--border);
+    border-radius: 16px; padding: 1.25rem 1rem;
+    cursor: pointer; transition: all 0.22s;
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .pay-method-btn:hover { border-color: var(--sage); background: var(--sage-pale); }
+  .pay-method-btn.active {
+    border-color: var(--sage); background: var(--sage-pale);
+    box-shadow: 0 0 0 4px rgba(74,124,89,0.1);
+  }
+  .pay-method-btn .pm-icon { font-size: 1.8rem; }
+  .pay-method-btn .pm-label { font-size: 0.78rem; font-weight: 500; color: var(--charcoal); }
+  .pay-method-btn .pm-sub { font-size: 0.68rem; color: var(--muted); }
+
+  /* Payment form panels */
+  .pay-panel { display: none; }
+  .pay-panel.active { display: block; }
+  .pay-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+  /* Order summary box */
+  .order-summary {
+    background: var(--cream); border-radius: 20px; padding: 2rem;
+    border: 1px solid var(--border); position: sticky; top: 100px;
+  }
+  .order-summary h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    font-weight: 600; color: var(--charcoal); margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+  }
+  .order-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .order-item .oi-name { color: var(--charcoal); }
+  .order-item .oi-price { color: var(--sage); font-weight: 500; }
+  .order-total {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1rem; margin-top: 0.25rem;
+  }
+  .order-total .ot-label {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--charcoal);
+  }
+  .order-total .ot-price {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+    font-weight: 600; color: var(--sage);
+  }
+  .order-package-select {
+    margin-bottom: 1.25rem;
+  }
+  .order-package-select label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.4rem; }
+  .order-package-select select {
+    width: 100%; padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    background: white; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; color: var(--charcoal); cursor: pointer;
+    appearance: none; outline: none;
+  }
+  .order-package-select select:focus { border-color: var(--sage); }
+
+  /* Form inputs */
+  .form-section-title {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 1rem; margin-top: 1.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .form-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+  .field-wrap { display: flex; flex-direction: column; gap: 0.3rem; }
+  .field-wrap label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .field-wrap input, .field-wrap select {
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--warm-white); font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; color: var(--charcoal); outline: none;
+    transition: border-color 0.2s;
+  }
+  .field-wrap input:focus, .field-wrap select:focus { border-color: var(--sage); background: white; }
+  .card-icons { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; }
+  .card-icon {
+    width: 36px; height: 22px; border-radius: 4px;
+    background: var(--sage-pale); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; font-weight: 700; color: var(--sage); letter-spacing: 0.02em;
+  }
+
+  /* FPX bank grid */
+  .fpx-banks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1.25rem; }
+  .bank-btn {
+    background: var(--warm-white); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 0.7rem 0.5rem;
+    cursor: pointer; transition: all 0.18s;
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .bank-btn:hover { border-color: var(--sage); background: var(--sage-pale); }
+  .bank-btn.selected { border-color: var(--sage); background: var(--sage-pale); }
+  .bank-btn .bank-icon { font-size: 1.3rem; }
+  .bank-btn .bank-name { font-size: 0.68rem; color: var(--charcoal); font-weight: 500; text-align: center; line-height: 1.2; }
+
+  /* E-Wallet options */
+  .ewallet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+  .ewallet-btn {
+    background: var(--warm-white); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 1rem;
+    cursor: pointer; transition: all 0.18s;
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .ewallet-btn:hover { border-color: var(--sage); background: var(--sage-pale); }
+  .ewallet-btn.selected { border-color: var(--sage); background: var(--sage-pale); }
+  .ewallet-btn .ew-icon { font-size: 1.5rem; }
+  .ewallet-btn .ew-info .ew-name { font-size: 0.88rem; font-weight: 500; color: var(--charcoal); }
+  .ewallet-btn .ew-info .ew-sub { font-size: 0.72rem; color: var(--muted); }
+
+  /* Instalment notice */
+  .instalment-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+  .inst-plan {
+    background: var(--warm-white); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 1rem; cursor: pointer;
+    transition: all 0.18s; font-family: 'DM Sans', sans-serif; text-align: center;
+  }
+  .inst-plan:hover { border-color: var(--sage); background: var(--sage-pale); }
+  .inst-plan.selected { border-color: var(--sage); background: var(--sage-pale); }
+  .inst-plan .ip-months { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--sage); }
+  .inst-plan .ip-label { font-size: 0.72rem; color: var(--muted); }
+  .inst-plan .ip-amount { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); margin-top: 0.25rem; }
+
+  /* Security badges */
+  .security-badges {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+    margin-top: 1.25rem; padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .sec-badge {
+    display: flex; align-items: center; gap: 0.35rem;
+    font-size: 0.72rem; color: var(--muted);
+  }
+  .sec-badge span { font-size: 0.9rem; }
+
+  /* Pay button */
+  .btn-pay {
+    width: 100%; padding: 1rem;
+    background: var(--sage); color: white;
+    border: none; border-radius: 2rem; font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    transition: all 0.25s; margin-top: 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .btn-pay:hover { background: var(--charcoal); transform: translateY(-1px); }
+
+  /* ── SUCCESS MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(30,37,32,0.65); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 24px; padding: 3rem 2.5rem;
+    max-width: 440px; width: 90%; text-align: center;
+    animation: modalIn 0.35s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--sage-pale); margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center; font-size: 2rem;
+  }
+  .modal-box h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+    font-weight: 400; color: var(--charcoal); margin-bottom: 0.75rem;
+  }
+  .modal-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal-ref {
+    background: var(--sage-pale); border-radius: 10px; padding: 0.75rem 1.25rem;
+    font-size: 0.82rem; color: var(--sage); font-weight: 500; margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .btn-modal-close {
+    background: var(--sage); color: white; border: none;
+    padding: 0.75rem 2rem; border-radius: 2rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-modal-close:hover { background: var(--charcoal); }
+</style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══ -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 3C9 3 6 6 6 10c0 3 1.5 5.5 4 7v2h4v-2c2.5-1.5 4-4 4-7 0-4-3-7-6-7z" fill="white" opacity="0.9"/>
+        <path d="M10 21h4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="12" cy="10" r="2.5" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      </svg>
+    </div>
+    Forest Hill
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#resort">Resort</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">Book a Retreat</button>
+</nav>
+
+<!-- ══ HERO SECTION ══ -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-tag"><span></span> Malaysia's Premier Healthcare Resort</div>
+    <h1>Where <em>healing</em> meets<br>luxury living</h1>
+    <p>Forest Hill blends medical expertise with world-class wellness therapy — spa, jacuzzi, sauna, and restorative retreats designed for lasting transformation.</p>
+    <div class="hero-actions">
+      <a href="#packages" class="btn-primary">Explore Packages</a>
+      <a href="#resort" class="btn-outline">Tour the Resort</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-tall">
+      <div class="badge-tag">Featured</div>
+      <h3>Thermal Wellness Suite</h3>
+      <p>Authentic Finnish sauna, hydrotherapy jacuzzi & steam rooms set within tropical gardens.</p>
+    </div>
+    <div class="hero-stat-card">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Guest satisfaction score</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Medical specialties on-site</div>
+    </div>
+    <div class="wellness-icons">
+      <div class="wi-label">Therapies available</div>
+      <div class="wellness-tags">
+        <span>Spa</span><span>Jacuzzi</span><span>Sauna</span>
+        <span>Detox</span><span>IV Therapy</span><span>TCM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRAND STORY + LOGO ══ -->
+<section class="brand-section" id="about">
+  <div class="brand-grid">
+    <div>
+      <div class="section-label">Our Brand</div>
+      <h2>The <em>Forest Hill</em> story</h2>
+      <p>The name <strong>Forest Hill</strong> fuses <em>Serenity</em> — peace, calm, and inner balance — with <em>Nova</em>, Latin for "new." Together they speak to what we promise every guest: the arrival of a calmer, healthier new self.</p>
+      <p>Founded in Selangor, Malaysia, Forest Hill was built on the belief that healthcare should never feel clinical. We designed every corridor, therapy room, and treatment garden to feel like an embrace — warm, safe, and restorative.</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--sage);font-style:italic;">Heal. Restore. Thrive.</p>
+    </div>
+    <div class="logo-showcase">
+      <div class="big-logo-mark">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 6C18 6 12 12 12 20c0 6 3 11 8 14v4h8v-4c5-3 8-8 8-14 0-8-6-14-12-14z" fill="white" opacity="0.95"/>
+          <path d="M20 42h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="20" r="5" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+          <path d="M24 15v10M19 20h10" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="big-logo-name">FOREST HILL</div>
+      <div class="big-logo-tagline">Heal · Restore · Thrive</div>
+      <div class="logo-concept">
+        <strong style="color:var(--charcoal)">Logo concept:</strong> A droplet meets a lotus blossom — water's purity merging with nature's resilience. The asymmetric teardrop shape (circle + soft corner) embodies both clinical precision and organic warmth.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TARGET AUDIENCE ══ -->
+<section class="audience-section">
+  <div class="audience-header">
+    <div class="section-label">Who We Serve</div>
+    <h2>Our guests, understood</h2>
+    <p>We design every experience for three distinct journeys — each guided by empathy, expertise, and unwavering care.</p>
+  </div>
+  <div class="audience-grid">
+    <div class="audience-card">
+      <div class="a-icon">🧘</div>
+      <h3>The Renewal Seeker</h3>
+      <p>Ages 35–55 · All genders. Professionals and executives experiencing burnout, chronic stress, or lifestyle fatigue seeking a meaningful reset.</p>
+      <div class="a-tags">
+        <span>Stress &amp; burnout</span><span>Detox retreat</span><span>Executive health</span>
+      </div>
+    </div>
+    <div class="audience-card">
+      <div class="a-icon">🌿</div>
+      <h3>The Medical Traveller</h3>
+      <p>Ages 40–65 · International visitors from ASEAN, Middle East &amp; UK. Seeking affordable, high-quality elective procedures in a serene environment.</p>
+      <div class="a-tags">
+        <span>Medical tourism</span><span>Post-op recovery</span><span>Fertility &amp; wellness</span>
+      </div>
+    </div>
+    <div class="audience-card">
+      <div class="a-icon">✨</div>
+      <h3>The Longevity Lover</h3>
+      <p>Ages 28–45 · Health-conscious, wellness-lifestyle enthusiasts pursuing preventive care, aesthetics, and biohacking in a luxury setting.</p>
+      <div class="a-tags">
+        <span>Anti-ageing</span><span>IV drips</span><span>Gut health</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIN POINTS ══ -->
+<section class="pain-section">
+  <div class="pain-inner">
+    <div class="pain-header">
+      <div class="section-label">What We Solve</div>
+      <h2>Real problems. Real solutions.</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-num">01</div>
+        <div>
+          <h4>Fragmented healthcare &amp; travel planning</h4>
+          <p>We bundle medical consultations, treatments, accommodation, and transport — one seamless booking for the whole journey.</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">02</div>
+        <div>
+          <h4>Language &amp; communication barriers abroad</h4>
+          <p>Our multilingual team speaks English, Bahasa, Mandarin &amp; Arabic — no health detail gets lost in translation.</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">03</div>
+        <div>
+          <h4>Anxiety about quality &amp; accreditation</h4>
+          <p>All medical professionals are MOH-certified. Our resort holds ISO and JCI standards — verified excellence, guaranteed.</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">04</div>
+        <div>
+          <h4>No continuity of care post-treatment</h4>
+          <p>Our telehealth concierge follows up for 90 days after your stay — recovery doesn't end when you leave our gates.</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">05</div>
+        <div>
+          <h4>Sterile, clinical recovery environments</h4>
+          <p>Healing happens faster in beautiful surroundings. Our resort spa and thermal suite make recovery something to look forward to.</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">06</div>
+        <div>
+          <h4>Hidden costs &amp; pricing opacity</h4>
+          <p>Every package shows the full, itemised price upfront. Zero surprises — only the relief of knowing exactly what you're getting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 7-STEP CUSTOMER JOURNEY ══ -->
+<section class="journey-section" id="book">
+  <div class="journey-header">
+    <div class="section-label">Your Journey</div>
+    <h2>From discovery to <em>transformation</em></h2>
+    <p>Seven thoughtful steps, designed so nothing stands between you and healing.</p>
+  </div>
+
+  <!-- Steps 1–4 -->
+  <div class="journey-steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h4>Discovery</h4>
+      <p>See our story through targeted ads &amp; wellness partners</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h4>Explore</h4>
+      <p>Browse our site, read reviews, watch resort walkthroughs</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h4>Select Package</h4>
+      <p>Choose your retreat &amp; add personalised treatments</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h4>Secure Booking</h4>
+      <p>Confirm dates, room preference &amp; dietary needs</p>
+    </div>
+  </div>
+
+  <!-- Steps 5–7 -->
+  <div style="max-width:825px;margin:0 auto;">
+    <div class="journey-steps-2">
+      <div class="step-card-2">
+        <div class="step-num" style="margin:0 auto 1rem;">5</div>
+        <h4 style="font-size:0.88rem;font-weight:500;color:white;margin-bottom:0.4rem;">Payment</h4>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.45);line-height:1.6;">Secure payment via card, FPX, or instalment plan</p>
+      </div>
+      <div class="step-card-2">
+        <div class="step-num" style="margin:0 auto 1rem;">6</div>
+        <h4 style="font-size:0.88rem;font-weight:500;color:white;margin-bottom:0.4rem;">Your Stay</h4>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.45);line-height:1.6;">Arrive, heal, and experience Serenova's full care</p>
+      </div>
+      <div class="step-card-2" style="position:relative;">
+        <div class="step-num" style="margin:0 auto 1rem;background:rgba(196,162,101,0.3);border-color:var(--gold);">7</div>
+        <h4 style="font-size:0.88rem;font-weight:500;color:var(--gold);margin-bottom:0.4rem;">Review &amp; Follow-up</h4>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.45);line-height:1.6;">Share feedback, rate your stay, 90-day telehealth concierge</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESORT FACILITIES ══ -->
+<section class="resort-section" id="resort">
+  <div class="resort-header">
+    <div class="section-label">The Resort</div>
+    <h2>A sanctuary built for <em>healing</em></h2>
+    <p>Set across 12 acres of tropical gardens in Selangor, Serenova is a medical resort where every facility serves one purpose: your complete restoration.</p>
+  </div>
+  <div class="resort-grid">
+    <!-- Featured card: Jacuzzi / Hydrotherapy -->
+    <div class="facility-card featured">
+      <div class="featured-visual">🏊</div>
+      <div class="facility-body">
+        <h3>Hydrotherapy Jacuzzi &amp; Thermal Pools</h3>
+        <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;line-height:1.7;">Our signature hydrotherapy circuit combines mineral-rich hot pools, cold plunge baths, and massage jets to improve circulation and reduce inflammation.</p>
+        <div class="feat-tags">
+          <span>Hot &amp; Cold Pools</span><span>Mineral Water</span><span>Guided Immersion</span><span>Couples Suite</span>
+        </div>
+      </div>
+    </div>
+    <!-- Spa -->
+    <div class="facility-card">
+      <div class="facility-img spa">🌸</div>
+      <div class="facility-body">
+        <h3>Aromatherapy Spa</h3>
+        <p>Traditional Malay massage, deep-tissue therapy, and botanical body wraps using locally sourced ingredients.</p>
+      </div>
+    </div>
+    <!-- Sauna -->
+    <div class="facility-card">
+      <div class="facility-img sauna">🔥</div>
+      <div class="facility-body">
+        <h3>Finnish Sauna &amp; Steam Room</h3>
+        <p>Authentic Löyly sauna experience at 80–100°C, followed by cooling aromatherapy mist showers.</p>
+      </div>
+    </div>
+    <!-- Medical -->
+    <div class="facility-card">
+      <div class="facility-img medical">🩺</div>
+      <div class="facility-body">
+        <h3>Wellness Medical Centre</h3>
+        <p>Full diagnostics, IV nutrient therapy, aesthetic medicine, TCM practitioners, and specialist consultations on-site.</p>
+      </div>
+    </div>
+    <!-- Kitchen -->
+    <div class="facility-card">
+      <div class="facility-img" style="background:linear-gradient(135deg,#f0f4e8 0%,#d8e8c4 100%);">🥗</div>
+      <div class="facility-body">
+        <h3>Healing Kitchen</h3>
+        <p>Chef-curated functional nutrition menus — anti-inflammatory, gut-health, and longevity-focused plant-forward cuisine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PACKAGES / PRICING ══ -->
+<section class="packages-section" id="packages">
+  <div class="packages-header">
+    <div class="section-label">Retreat Packages</div>
+    <h2>Choose your healing path</h2>
+    <p>All packages include accommodation, daily meals, medical consultation, and full resort access.</p>
+  </div>
+  <div class="packages-grid">
+    <!-- Restore -->
+    <div class="package-card">
+      <h3>Restore</h3>
+      <p style="font-size:0.8rem;color:var(--muted);">3-night wellness escape</p>
+      <div class="price">RM 1,000</div>
+      <p class="price-sub">per person, all-inclusive</p>
+      <ul class="package-features">
+        <li>Deluxe garden room</li>
+        <li>Full spa access &amp; thermal circuit</li>
+        <li>1× medical wellness consultation</li>
+        <li>Daily healing cuisine</li>
+        <li>Group yoga &amp; meditation</li>
+      </ul>
+      <button class="btn-pkg">Select Package</button>
+    </div>
+    <!-- Renew (popular) -->
+    <div class="package-card popular">
+      <div class="popular-badge">Most Popular</div>
+      <h3 style="color:white;">Renew</h3>
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);">7-night transformation retreat</p>
+      <div class="price">RM 2,500</div>
+      <p class="price-sub">per person, all-inclusive</p>
+      <ul class="package-features">
+        <li>Premium pool-view suite</li>
+        <li>Daily private spa session</li>
+        <li>3× specialist consultations</li>
+        <li>IV nutrient therapy course</li>
+        <li>Personalised nutrition plan</li>
+        <li>90-day telehealth follow-up</li>
+      </ul>
+      <button class="btn-pkg white">Select Package</button>
+    </div>
+    <!-- Revive -->
+    <div class="package-card">
+      <h3>Revive</h3>
+      <p style="font-size:0.8rem;color:var(--muted);">14-night medical retreat</p>
+      <div class="price">RM 3,500</div>
+      <p class="price-sub">per person, all-inclusive</p>
+      <ul class="package-features">
+        <li>Luxury private villa</li>
+        <li>Unlimited spa &amp; thermal access</li>
+        <li>Full health diagnostics panel</li>
+        <li>Aesthetic or elective procedure</li>
+        <li>Personal wellness concierge</li>
+        <li>Airport VIP transfer</li>
+      </ul>
+      <button class="btn-pkg">Select Package</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonial-section">
+  <div class="testimonial-header">
+    <div class="section-label">Guest Stories</div>
+    <h2>Words from those who healed</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"I arrived completely burnt out after years in investment banking. Two weeks at Serenova gave me back something I thought I'd lost permanently — myself."</p>
+      <div class="t-author">
+        <div class="t-avatar">🧑</div>
+        <div><div class="t-name">James Wan</div><div class="t-origin">George Town, Penang</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"The jacuzzi and sauna circuit combined with their IV therapy changed my recovery completely. My cardiologist back home was impressed by my results."</p>
+      <div class="t-author">
+        <div class="t-avatar">👩</div>
+        <div><div class="t-name">Fatimah Azrimah</div><div class="t-origin">Melaka</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"As someone who is sceptical of wellness retreats, Serenova's medical rigour won me over immediately. This isn't a holiday — it's a health investment."</p>
+      <div class="t-author">
+        <div class="t-avatar">🧔</div>
+        <div><div class="t-name">David K.</div><div class="t-origin">Singapore</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAYMENT SECTION ══ -->
+<section class="payment-section" id="payment">
+  <div class="payment-inner">
+    <div class="payment-header">
+      <div class="section-label">Secure Checkout</div>
+      <h2>Choose your payment method</h2>
+      <p>All transactions are encrypted and processed securely. Select your preferred method below.</p>
+    </div>
+
+    <!-- Method selector tabs -->
+    <div class="payment-methods-grid">
+      <button class="pay-method-btn active" onclick="switchPayment('card', this)">
+        <span class="pm-icon">💳</span>
+        <span class="pm-label">Credit / Debit Card</span>
+        <span class="pm-sub">Visa · Mastercard · Amex</span>
+      </button>
+      <button class="pay-method-btn" onclick="switchPayment('fpx', this)">
+        <span class="pm-icon">🏦</span>
+        <span class="pm-label">FPX Online Banking</span>
+        <span class="pm-sub">All Malaysian banks</span>
+      </button>
+      <button class="pay-method-btn" onclick="switchPayment('ewallet', this)">
+        <span class="pm-icon">📱</span>
+        <span class="pm-label">E-Wallet</span>
+        <span class="pm-sub">Touch 'n Go · GrabPay · Boost</span>
+      </button>
+      <button class="pay-method-btn" onclick="switchPayment('instalment', this)">
+        <span class="pm-icon">🗓️</span>
+        <span class="pm-label">Instalment Plan</span>
+        <span class="pm-sub">0% interest · 3–12 months</span>
+      </button>
+    </div>
+
+    <!-- ── CARD PANEL ── -->
+    <div class="pay-panel active" id="panel-card">
+      <div class="pay-form-grid">
+        <div>
+          <div class="form-section-title">Guest Information</div>
+          <div class="form-row">
+            <div class="field-wrap">
+              <label>First Name</label>
+              <input type="text" placeholder="Ahmad">
+            </div>
+            <div class="field-wrap">
+              <label>Last Name</label>
+              <input type="text" placeholder="Razali">
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="field-wrap">
+              <label>Email Address</label>
+              <input type="email" placeholder="ahmad@email.com">
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="field-wrap">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+60 12-345 6789">
+            </div>
+          </div>
+
+          <div class="form-section-title">Card Details</div>
+          <div class="card-icons">
+            <div class="card-icon">VISA</div>
+            <div class="card-icon">MC</div>
+            <div class="card-icon">AMEX</div>
+            <div class="card-icon">JCB</div>
+          </div>
+          <div class="form-row full">
+            <div class="field-wrap">
+              <label>Cardholder Name</label>
+              <input type="text" placeholder="Name as on card">
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="field-wrap">
+              <label>Card Number</label>
+              <input type="text" placeholder="1234  5678  9012  3456" maxlength="19" id="cardNum" oninput="formatCard(this)">
+            </div>
+          </div>
+          <div class="form-row triple">
+            <div class="field-wrap">
+              <label>Expiry Month</label>
+              <select>
+                <option value="">MM</option>
+                <option>01</option><option>02</option><option>03</option><option>04</option>
+                <option>05</option><option>06</option><option>07</option><option>08</option>
+                <option>09</option><option>10</option><option>11</option><option>12</option>
+              </select>
+            </div>
+            <div class="field-wrap">
+              <label>Expiry Year</label>
+              <select>
+                <option value="">YY</option>
+                <option>2026</option><option>2027</option><option>2028</option>
+                <option>2029</option><option>2030</option><option>2031</option>
+              </select>
+            </div>
+            <div class="field-wrap">
+              <label>CVV / CVC</label>
+              <input type="password" placeholder="•••" maxlength="4">
+            </div>
+          </div>
+          <div class="security-badges">
+            <div class="sec-badge"><span>🔒</span> 256-bit SSL</div>
+            <div class="sec-badge"><span>🛡️</span> 3D Secure</div>
+            <div class="sec-badge"><span>✅</span> PCI DSS Compliant</div>
+            <div class="sec-badge"><span>🏦</span> BNM Regulated</div>
+          </div>
+          <button class="btn-pay" onclick="handlePayment()">
+            <span>🔒</span> Pay Securely Now
+          </button>
+        </div>
+        <div>
+          <div id="order-summary-card"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FPX PANEL ── -->
+    <div class="pay-panel" id="panel-fpx">
+      <div class="pay-form-grid">
+        <div>
+          <div class="form-section-title">Guest Information</div>
+          <div class="form-row">
+            <div class="field-wrap">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="field-wrap">
+              <label>Email</label>
+              <input type="email" placeholder="email@example.com">
+            </div>
+          </div>
+          <div class="form-section-title">Select Your Bank</div>
+          <div class="fpx-banks">
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">Maybank2u</span></div>
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">CIMB Clicks</span></div>
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">Public Bank</span></div>
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">RHB Bank</span></div>
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">Hong Leong</span></div>
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">AmBank</span></div>
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">Bank Islam</span></div>
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">BSN</span></div>
+            <div class="bank-btn" onclick="selectBank(this)"><span class="bank-icon">🏦</span><span class="bank-name">Affin Bank</span></div>
+          </div>
+          <div class="security-badges">
+            <div class="sec-badge"><span>🔒</span> FPX Certified</div>
+            <div class="sec-badge"><span>🏦</span> BNM Regulated</div>
+            <div class="sec-badge"><span>✅</span> Instant Confirmation</div>
+          </div>
+          <button class="btn-pay" onclick="handlePayment()">
+            <span>🏦</span> Proceed to Online Banking
+          </button>
+        </div>
+        <div id="order-summary-fpx"></div>
+      </div>
+    </div>
+
+    <!-- ── E-WALLET PANEL ── -->
+    <div class="pay-panel" id="panel-ewallet">
+      <div class="pay-form-grid">
+        <div>
+          <div class="form-section-title">Guest Information</div>
+          <div class="form-row">
+            <div class="field-wrap">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="field-wrap">
+              <label>Email</label>
+              <input type="email" placeholder="email@example.com">
+            </div>
+          </div>
+          <div class="form-section-title">Select E-Wallet</div>
+          <div class="ewallet-grid">
+            <div class="ewallet-btn" onclick="selectEwallet(this)">
+              <span class="ew-icon">💚</span>
+              <div class="ew-info"><div class="ew-name">Touch 'n Go eWallet</div><div class="ew-sub">Malaysia's #1 e-wallet</div></div>
+            </div>
+            <div class="ewallet-btn" onclick="selectEwallet(this)">
+              <span class="ew-icon">🟢</span>
+              <div class="ew-info"><div class="ew-name">GrabPay</div><div class="ew-sub">Earn GrabRewards points</div></div>
+            </div>
+            <div class="ewallet-btn" onclick="selectEwallet(this)">
+              <span class="ew-icon">🟡</span>
+              <div class="ew-info"><div class="ew-name">Boost</div><div class="ew-sub">Cashback rewards</div></div>
+            </div>
+            <div class="ewallet-btn" onclick="selectEwallet(this)">
+              <span class="ew-icon">🔵</span>
+              <div class="ew-info"><div class="ew-name">ShopeePay</div><div class="ew-sub">Pay with ShopeePay</div></div>
+            </div>
+          </div>
+          <div class="security-badges">
+            <div class="sec-badge"><span>🔒</span> Encrypted</div>
+            <div class="sec-badge"><span>📱</span> Instant QR Pay</div>
+            <div class="sec-badge"><span>✅</span> Real-time Confirmation</div>
+          </div>
+          <button class="btn-pay" onclick="handlePayment()">
+            <span>📱</span> Pay with E-Wallet
+          </button>
+        </div>
+        <div id="order-summary-ewallet"></div>
+      </div>
+    </div>
+
+    <!-- ── INSTALMENT PANEL ── -->
+    <div class="pay-panel" id="panel-instalment">
+      <div class="pay-form-grid">
+        <div>
+          <div class="form-section-title">Guest Information</div>
+          <div class="form-row">
+            <div class="field-wrap">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="field-wrap">
+              <label>Email</label>
+              <input type="email" placeholder="email@example.com">
+            </div>
+          </div>
+          <div class="form-section-title">Select Instalment Plan</div>
+          <div class="instalment-plans" id="inst-plans"></div>
+          <div class="form-section-title">Card Details</div>
+          <div class="card-icons">
+            <div class="card-icon">VISA</div>
+            <div class="card-icon">MC</div>
+            <div class="card-icon">AMEX</div>
+          </div>
+          <div class="form-row full">
+            <div class="field-wrap">
+              <label>Card Number</label>
+              <input type="text" placeholder="1234  5678  9012  3456" maxlength="19" oninput="formatCard(this)">
+            </div>
+          </div>
+          <div class="form-row triple">
+            <div class="field-wrap">
+              <label>Expiry Month</label>
+              <select><option value="">MM</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option></select>
+            </div>
+            <div class="field-wrap">
+              <label>Expiry Year</label>
+              <select><option value="">YY</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select>
+            </div>
+            <div class="field-wrap">
+              <label>CVV</label>
+              <input type="password" placeholder="•••" maxlength="4">
+            </div>
+          </div>
+          <div class="security-badges">
+            <div class="sec-badge"><span>🔒</span> 0% Interest</div>
+            <div class="sec-badge"><span>✅</span> No Hidden Fees</div>
+            <div class="sec-badge"><span>🛡️</span> 3D Secure</div>
+          </div>
+          <button class="btn-pay" onclick="handlePayment()">
+            <span>🗓️</span> Confirm Instalment Plan
+          </button>
+        </div>
+        <div id="order-summary-instalment"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SUCCESS MODAL ══ -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h3>Booking Confirmed!</h3>
+    <p>Your Serenova retreat has been successfully booked. A confirmation email with your itinerary and pre-arrival wellness guide has been sent to you.</p>
+    <div class="modal-ref" id="modalRef">Booking Ref: SRN-2026-00000</div>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:1.5rem;">Our concierge team will reach out within 24 hours to personalise your experience. We look forward to welcoming you.</p>
+    <button class="btn-modal-close" onclick="closeModal()">Back to Home</button>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="color:white;">
+        <div class="logo-mark" style="background:rgba(255,255,255,0.1);">
+          <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+            <path d="M12 3C9 3 6 6 6 10c0 3 1.5 5.5 4 7v2h4v-2c2.5-1.5 4-4 4-7 0-4-3-7-6-7z" fill="white" opacity="0.7"/>
+          </svg>
+        </div>
+        Forest Hill
+      </a>
+      <p>Malaysia's premier healthcare tourism resort. Heal, restore, and thrive within 12 acres of tropical sanctuary in Selangor.</p>
+    </div>
+    <div>
+      <h4>Resort</h4>
+      <ul>
+        <li><a href="#">Spa &amp; Wellness</a></li>
+        <li><a href="#">Thermal Pools</a></li>
+        <li><a href="#">Sauna Suite</a></li>
+        <li><a href="#">Medical Centre</a></li>
+        <li><a href="#">Healing Kitchen</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Packages</h4>
+      <ul>
+        <li><a href="#">Restore — 3 nights</a></li>
+        <li><a href="#">Renew — 7 nights</a></li>
+        <li><a href="#">Revive — 14 nights</a></li>
+        <li><a href="#">Corporate Wellness</a></li>
+        <li><a href="#">Gift Vouchers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Kota Warisan, Selangor</a></li>
+        <li><a href="#">+60 3-8888 0000</a></li>
+        <li><a href="#">hello@serenova.com.my</a></li>
+        <li><a href="#">WhatsApp Concierge</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Forest Hill Healthcare Resort Sdn Bhd. All rights reserved.</p>
+    <div class="legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookie Settings</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Package prices
+  const packages = {
+    restore: { name: 'Restore (3 nights)', price: 1000 },
+    renew:   { name: 'Renew (7 nights)',   price: 2500 },
+    revive:  { name: 'Revive (14 nights)', price: 3500 }
+  };
+  let selectedPkg = 'restore';
+
+  // ── Build order summary HTML
+  function buildSummary(pkgKey) {
+    const pkg = packages[pkgKey];
+    const tax = Math.round(pkg.price * 0.06);
+    const total = pkg.price + tax;
+    return `
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div class="order-package-select">
+          <label>Selected Package</label>
+          <select onchange="updatePkg(this.value)">
+            <option value="restore" ${pkgKey==='restore'?'selected':''}>Restore — RM 1,00</option>
+            <option value="renew"   ${pkgKey==='renew'?'selected':''}>Renew — RM 2,500</option>
+            <option value="revive"  ${pkgKey==='revive'?'selected':''}>Revive — RM 3,500</option>
+          </select>
+        </div>
+        <div class="order-item"><span class="oi-name">${pkg.name}</span><span class="oi-price">RM ${pkg.price.toLocaleString()}</span></div>
+        <div class="order-item"><span class="oi-name">Resort Service Tax (6%)</span><span class="oi-price">RM ${tax.toLocaleString()}</span></div>
+        <div class="order-item"><span class="oi-name">Concierge & Transfer</span><span class="oi-price">Included</span></div>
+        <div class="order-item"><span class="oi-name">90-day Telehealth Follow-up</span><span class="oi-price">Included</span></div>
+        <div class="order-total">
+          <span class="ot-label">Total</span>
+          <span class="ot-price">RM ${total.toLocaleString()}</span>
+        </div>
+      </div>`;
+  }
+
+  // ── Instalment plans
+  function buildInstalmentPlans(pkgKey) {
+    const pkg = packages[pkgKey];
+    const total = pkg.price + Math.round(pkg.price * 0.06);
+    const plans = [3, 6, 12];
+    return plans.map(m => `
+      <div class="inst-plan" onclick="selectPlan(this)">
+        <div class="ip-months">${m}</div>
+        <div class="ip-label">months</div>
+        <div class="ip-amount">RM ${Math.ceil(total/m).toLocaleString()}/mo</div>
+      </div>`).join('');
+  }
+
+  // ── Render all summaries on load
+  function renderAll() {
+    ['card','fpx','ewallet','instalment'].forEach(p => {
+      const el = document.getElementById(`order-summary-${p}`);
+      if (el) el.innerHTML = buildSummary(selectedPkg);
+    });
+    const ip = document.getElementById('inst-plans');
+    if (ip) ip.innerHTML = buildInstalmentPlans(selectedPkg);
+  }
+
+  // ── Update package selection
+  function updatePkg(val) {
+    selectedPkg = val;
+    renderAll();
+  }
+
+  // ── Switch payment method tab
+  function switchPayment(method, btn) {
+    document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pay-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`panel-${method}`).classList.add('active');
+  }
+
+  // ── Bank selection
+  function selectBank(btn) {
+    document.querySelectorAll('.bank-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  // ── E-wallet selection
+  function selectEwallet(btn) {
+    document.querySelectorAll('.ewallet-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  // ── Instalment plan selection
+  function selectPlan(el) {
+    document.querySelectorAll('.inst-plan').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // ── Card number formatter
+  function formatCard(input) {
+    let v = input.value.replace(/\D/g,'').substring(0,16);
+    input.value = v.replace(/(.{4})/g,'$1  ').trim();
+  }
+
+  // ── Handle pay button → show success modal
+  function handlePayment() {
+    const ref = 'SRN-2026-' + Math.floor(10000 + Math.random()*90000);
+    document.getElementById('modalRef').textContent = 'Booking Ref: ' + ref;
+    document.getElementById('successModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // ── Close modal
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('open');
+    document.body.style.overflow = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── "Select Package" buttons on the packages section → scroll to payment
+  document.querySelectorAll('.btn-pkg').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const card = this.closest('.package-card');
+      let pkgKey = 'restore';
+      if (card.querySelector('h3').textContent.includes('Renew')) pkgKey = 'renew';
+      else if (card.querySelector('h3').textContent.includes('Revive')) pkgKey = 'revive';
+      selectedPkg = pkgKey;
+      renderAll();
+      document.getElementById('payment').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // ── Add Payment link to nav
+  const navLinks = document.querySelector('.nav-links');
+  if (navLinks) {
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="#payment">Pay</a>';
+    navLinks.appendChild(li);
+  }
+
+  // ── Init
+  renderAll();
+</script>
+</body>
